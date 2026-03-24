@@ -1,0 +1,246 @@
+{
+  "candidates": [
+    {
+      "id": 1,
+      "fullName": "Rahul Sharma",
+      "email": "rahul.sharma@email.com",
+      "phone": "9876543210",
+      "experience": 4,
+      "skills": [
+        "Angular",
+        "TypeScript",
+        "Node.js"
+      ],
+      "currentCompany": "Infosys",
+      "currentCTC": "8 LPA",
+      "expectedCTC": "12 LPA",
+      "noticePeriod": "30 days",
+      "appliedPosition": "Senior Frontend Developer",
+      "resumeUrl": "",
+      "appliedDate": "2025-03-01",
+      "status": "HR Scheduled"
+    },
+    {
+      "id": 2,
+      "fullName": "Priya Mehta",
+      "email": "priya.mehta@email.com",
+      "phone": "9765432109",
+      "experience": 6,
+      "skills": [
+        "React",
+        "JavaScript",
+        "Redux",
+        "CSS"
+      ],
+      "currentCompany": "Wipro",
+      "currentCTC": "10 LPA",
+      "expectedCTC": "16 LPA",
+      "noticePeriod": "60 days",
+      "appliedPosition": "Frontend Lead",
+      "resumeUrl": "",
+      "appliedDate": "2025-03-05",
+      "status": "Technical Cleared"
+    },
+    {
+      "id": 3,
+      "fullName": "Arun Kumar",
+      "email": "arun.kumar@email.com",
+      "phone": "9654321098",
+      "experience": 2,
+      "skills": [
+        "Java",
+        "Spring Boot",
+        "MySQL"
+      ],
+      "currentCompany": "TCS",
+      "currentCTC": "5 LPA",
+      "expectedCTC": "8 LPA",
+      "noticePeriod": "15 days",
+      "appliedPosition": "Java Developer",
+      "resumeUrl": "",
+      "appliedDate": "2025-03-10",
+      "status": "Applied"
+    },
+    {
+      "id": 4,
+      "fullName": "Sneha Patel",
+      "email": "sneha.patel@email.com",
+      "phone": "9543210987",
+      "experience": 5,
+      "skills": [
+        "Python",
+        "Django",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "currentCompany": "Capgemini",
+      "currentCTC": "9 LPA",
+      "expectedCTC": "14 LPA",
+      "noticePeriod": "30 days",
+      "appliedPosition": "Backend Developer",
+      "resumeUrl": "",
+      "appliedDate": "2025-03-12",
+      "status": "Selected"
+    },
+    {
+      "id": 5,
+      "fullName": "Vikram Nair",
+      "email": "vikram.nair@email.com",
+      "phone": "9432109876",
+      "experience": 3,
+      "skills": [
+        "Angular",
+        "HTML",
+        "SCSS",
+        "Git"
+      ],
+      "currentCompany": "HCL",
+      "currentCTC": "6 LPA",
+      "expectedCTC": "10 LPA",
+      "noticePeriod": "45 days",
+      "appliedPosition": "UI Developer",
+      "resumeUrl": "",
+      "appliedDate": "2025-03-15",
+      "status": "Rejected"
+    },
+    {
+      "fullName": "Prajakta Kushe",
+      "email": "prajakta@gmail.com",
+      "phone": "9898989898",
+      "experience": 5,
+      "skills": [
+        "Angular",
+        "React"
+      ],
+      "currentCompany": "Idealake",
+      "currentCTC": "8",
+      "expectedCTC": "12",
+      "noticePeriod": "45 days",
+      "appliedPosition": "Senior Frontend Developer",
+      "resumeUrl": "202602191045259129.pdf",
+      "appliedDate": "2026-03-24",
+      "status": "Applied",
+      "id": 6
+    }
+  ],
+  "interviews": [
+    {
+      "id": 1,
+      "candidateId": 1,
+      "candidateName": "Rahul Sharma",
+      "round": "HR Round",
+      "interviewDate": "2025-03-20",
+      "interviewTime": "10:00",
+      "mode": "Online",
+      "interviewerName": "Anjali Singh",
+      "meetingLink": "https://meet.google.com/abc-def-ghi",
+      "location": "",
+      "remarks": "First round - assess communication skills",
+      "status": "Scheduled"
+    },
+    {
+      "id": 2,
+      "candidateId": 2,
+      "candidateName": "Priya Mehta",
+      "round": "Technical Round",
+      "interviewDate": "2025-03-18",
+      "interviewTime": "14:00",
+      "mode": "Online",
+      "interviewerName": "Rajesh Gupta",
+      "meetingLink": "https://zoom.us/j/123456789",
+      "location": "",
+      "remarks": "Focus on React and system design",
+      "status": "Completed"
+    },
+    {
+      "id": 3,
+      "candidateId": 4,
+      "candidateName": "Sneha Patel",
+      "round": "Final Round",
+      "interviewDate": "2025-03-22",
+      "interviewTime": "11:00",
+      "mode": "Offline",
+      "interviewerName": "CEO - Mahesh Kumar",
+      "meetingLink": "",
+      "location": "Conference Room B, 3rd Floor",
+      "remarks": "Final discussion before offer",
+      "status": "Completed"
+    },
+    {
+      "candidateId": 6,
+      "candidateName": "Prajakta Kushe",
+      "round": "Technical Round",
+      "interviewDate": "2026-03-24",
+      "interviewTime": "10:53",
+      "mode": "Online",
+      "interviewerName": "sds",
+      "meetingLink": "asasasa",
+      "location": "",
+      "remarks": "",
+      "status": "Scheduled",
+      "id": 4
+    }
+  ],
+  "feedbacks": [
+    {
+      "id": 1,
+      "candidateId": 1,
+      "candidateName": "Rahul Sharma",
+      "round": "HR Round",
+      "rating": 4,
+      "feedback": "Good communication skills, confident and well-prepared. Has relevant experience.",
+      "status": "Next Round",
+      "submittedDate": "2025-03-20"
+    },
+    {
+      "id": 2,
+      "candidateId": 2,
+      "candidateName": "Priya Mehta",
+      "round": "Technical Round",
+      "rating": 5,
+      "feedback": "Excellent technical knowledge. Solved all coding questions efficiently. Great fit for the role.",
+      "status": "Shortlisted",
+      "submittedDate": "2025-03-18"
+    },
+    {
+      "id": 3,
+      "candidateId": 4,
+      "candidateName": "Sneha Patel",
+      "round": "Final Round",
+      "rating": 5,
+      "feedback": "Outstanding candidate. Shows great leadership potential. Recommended for immediate hiring.",
+      "status": "Shortlisted",
+      "submittedDate": "2025-03-22"
+    },
+    {
+      "id": 4,
+      "candidateId": 5,
+      "candidateName": "Vikram Nair",
+      "round": "Technical Round",
+      "rating": 2,
+      "feedback": "Lacks depth in core concepts. Struggled with basic Angular questions. Not suitable for the role.",
+      "status": "Rejected",
+      "submittedDate": "2025-03-17"
+    },
+    {
+      "candidateId": 6,
+      "candidateName": "Prajakta Kushe",
+      "round": "Technical Round",
+      "rating": 3,
+      "feedback": "lklklkkkkkkkkkkk",
+      "status": "Next Round",
+      "submittedDate": "2026-03-24",
+      "id": 5
+    },
+    {
+      "candidateId": 6,
+      "candidateName": "Prajakta Kushe",
+      "round": "Final Round",
+      "rating": 3,
+      "feedback": "sdsdswdsdsds",
+      "status": "Shortlisted",
+      "submittedDate": "2026-03-24",
+      "id": 6
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+<div class="page-wrapper">
+  <div class="container">
+    <div class="page-header">
+      <h1>
+        <span class="material-icons page-icon">rate_review</span>
+        Interview Feedback
+      </h1>
+      <p>Submit feedback and update candidate status after interviews</p>
+    </div>
+
+    @if (submitSuccess) {
+      <div class="alert alert-success">
+        <span class="material-icons">check_circle</span>
+        Feedback submitted successfully!
+      </div>
+    }
+
+    @if (submitError) {
+      <div class="alert alert-error">
+        <span class="material-icons">error</span>
+        {{ submitError }}
+      </div>
+    }
+
+    <div class="feedback-layout">
+      <!-- Feedback Form -->
+      <div class="form-col">
+        <form [formGroup]="feedbackForm" (ngSubmit)="onSubmit()" novalidate>
+          <div class="card form-section">
+            <div class="section-header">
+              <span class="material-icons header-icon">assignment</span>
+              <h2>Submit Interview Feedback</h2>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Candidate Name <span class="required">*</span></label>
+              <select class="form-control" formControlName="candidateId" (change)="onCandidateChange($event)">
+                <option value="">-- Select Candidate --</option>
+                @for (c of candidates; track c.id) {
+                  <option [value]="c.id">{{ c.fullName }}</option>
+                }
+              </select>
+              @if (isInvalid('candidateId')) {
+                <span class="form-error">
+                  <span class="material-icons">error_outline</span>
+                  {{ getError('candidateId') }}
+                </span>
+              }
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Interview Round <span class="required">*</span></label>
+              <select class="form-control" formControlName="round">
+                <option value="">-- Select Round --</option>
+                @for (r of rounds; track r) {
+                  <option [value]="r">{{ r }}</option>
+                }
+              </select>
+              @if (isInvalid('round')) {
+                <span class="form-error">
+                  <span class="material-icons">error_outline</span>
+                  {{ getError('round') }}
+                </span>
+              }
+            </div>
+
+            <!-- Star Rating -->
+            <div class="form-group">
+              <label class="form-label">Rating (1-5) <span class="required">*</span></label>
+              <div class="star-rating-container">
+                <div class="stars">
+                  @for (star of [1,2,3,4,5]; track star) {
+                    <button
+                      type="button"
+                      class="star"
+                      [class.filled]="star <= (hoveredRating || feedbackForm.get('rating')?.value)"
+                      (click)="setRating(star)"
+                      (mouseenter)="hoveredRating = star"
+                      (mouseleave)="hoveredRating = 0"
+                    >
+                      <span class="material-icons">star</span>
+                    </button>
+                  }
+                </div>
+                @if (feedbackForm.get('rating')?.value) {
+                  <span class="rating-label" [style.color]="getRatingColor(feedbackForm.get('rating')?.value)">
+                    {{ feedbackForm.get('rating')?.value }}/5 - {{ getRatingLabel(feedbackForm.get('rating')?.value) }}
+                  </span>
+                }
+              </div>
+              @if (isInvalid('rating')) {
+                <span class="form-error">
+                  <span class="material-icons">error_outline</span>
+                  Please select a rating
+                </span>
+              }
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Feedback / Comments <span class="required">*</span></label>
+              <textarea
+                class="form-control"
+                formControlName="feedback"
+                placeholder="Provide detailed feedback about the candidate's performance, strengths, and areas of improvement..."
+                rows="5"
+              ></textarea>
+              @if (isInvalid('feedback')) {
+                <span class="form-error">
+                  <span class="material-icons">error_outline</span>
+                  {{ getError('feedback') }}
+                </span>
+              }
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Decision / Status <span class="required">*</span></label>
+              <div class="status-options">
+                @for (s of statuses; track s) {
+                  <label class="status-option" [class]="'status-' + s.replace(' ', '')" [class.selected]="feedbackForm.get('status')?.value === s">
+                    <input type="radio" formControlName="status" [value]="s" />
+                    <span class="material-icons">{{ s === 'Shortlisted' ? 'check_circle' : s === 'Rejected' ? 'cancel' : s === 'Next Round' ? 'arrow_forward' : 'pause_circle' }}</span>
+                    {{ s }}
+                  </label>
+                }
+              </div>
+              @if (isInvalid('status')) {
+                <span class="form-error">
+                  <span class="material-icons">error_outline</span>
+                  {{ getError('status') }}
+                </span>
+              }
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary" (click)="resetForm()">
+                <span class="material-icons">refresh</span>
+                Reset
+              </button>
+              <button type="submit" class="btn btn-primary btn-lg" [disabled]="isSubmitting">
+                @if (isSubmitting) {
+                  <span class="spinner"></span>
+                  Submitting...
+                } @else {
+                  <span class="material-icons">send</span>
+                  Submit Feedback
+                }
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Recent Feedbacks -->
+      <div class="recent-col">
+        <div class="card recent-feedbacks">
+          <div class="section-header">
+            <span class="material-icons header-icon">history</span>
+            <h2>Recent Feedbacks</h2>
+          </div>
+
+          @if (recentFeedbacks.length === 0) {
+            <div class="empty-state">
+              <span class="material-icons">inbox</span>
+              <p>No feedbacks yet</p>
+            </div>
+          }
+
+          @for (fb of recentFeedbacks; track fb.id) {
+            <div class="feedback-card">
+              <div class="feedback-header">
+                <div class="feedback-avatar">{{ fb.candidateName.charAt(0) }}</div>
+                <div class="feedback-meta">
+                  <div class="feedback-name">{{ fb.candidateName }}</div>
+                  <div class="feedback-round">{{ fb.round }}</div>
+                </div>
+                <span class="badge" [ngClass]="getStatusClass(fb.status)">{{ fb.status }}</span>
+              </div>
+              <div class="feedback-stars">
+                @for (s of [1,2,3,4,5]; track s) {
+                  <span class="material-icons mini-star" [class.filled]="s <= fb.rating">star</span>
+                }
+                <span class="rating-text">{{ fb.rating }}/5</span>
+              </div>
+              <p class="feedback-text">{{ fb.feedback }}</p>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

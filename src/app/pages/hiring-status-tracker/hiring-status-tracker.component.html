@@ -1,0 +1,193 @@
+<div class="page-wrapper">
+  <div class="container">
+    <div class="page-header">
+      <h1>
+        <span class="material-icons page-icon">track_changes</span>
+        Hiring Status Tracker
+      </h1>
+      <p>Track the end-to-end journey of every candidate through the hiring pipeline</p>
+    </div>
+
+    @if (isLoading) {
+      <div class="loading-state">
+        <div class="spinner-lg"></div>
+        <p>Loading candidates...</p>
+      </div>
+    }
+
+    @if (!isLoading) {
+      <div class="tracker-layout">
+        <!-- Left: Candidate List -->
+        <div class="candidate-list-col">
+          <div class="card list-card">
+            <div class="list-header">
+              <h3>Candidates</h3>
+              <span class="count">{{ filteredCandidates.length }}</span>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters">
+              <div class="search-box">
+                <span class="material-icons">search</span>
+                <input
+                  type="text"
+                  [(ngModel)]="searchQuery"
+                  (input)="onSearch()"
+                  placeholder="Search candidates..."
+                />
+              </div>
+              <select class="filter-select" [(ngModel)]="filterStatus" (change)="onFilterChange()">
+                @for (s of statusOptions; track s) {
+                  <option [value]="s === 'All' ? '' : s">{{ s }}</option>
+                }
+              </select>
+            </div>
+
+            <!-- Candidates -->
+            <div class="candidates-scroll">
+              @if (filteredCandidates.length === 0) {
+                <div class="empty-filter">
+                  <span class="material-icons">search_off</span>
+                  <p>No candidates found</p>
+                </div>
+              }
+
+              @for (c of filteredCandidates; track c.id) {
+                <div
+                  class="candidate-item"
+                  [class.active]="selectedCandidate?.id === c.id"
+                  (click)="selectCandidate(c)"
+                >
+                  <div class="candidate-avatar">{{ c.fullName.charAt(0) }}</div>
+                  <div class="candidate-info">
+                    <div class="c-name">{{ c.fullName }}</div>
+                    <div class="c-position">{{ c.appliedPosition }}</div>
+                    <span class="badge" [ngClass]="getStatusBadgeClass(c.status || 'Applied')">
+                      {{ c.status || 'Applied' }}
+                    </span>
+                  </div>
+                  <span class="material-icons chevron">chevron_right</span>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Status Timeline -->
+        <div class="timeline-col">
+          @if (selectedCandidate) {
+            <!-- Candidate Card -->
+            <div class="card candidate-summary">
+              <div class="summary-header">
+                <div class="summary-avatar">{{ selectedCandidate.fullName.charAt(0) }}</div>
+                <div class="summary-info">
+                  <h2>{{ selectedCandidate.fullName }}</h2>
+                  <p>{{ selectedCandidate.appliedPosition }} &bull; {{ selectedCandidate.experience }} yrs exp</p>
+                  <div class="summary-tags">
+                    <span class="tag">
+                      <span class="material-icons">business</span>
+                      {{ selectedCandidate.currentCompany }}
+                    </span>
+                    <span class="tag">
+                      <span class="material-icons">payments</span>
+                      CTC: {{ selectedCandidate.currentCTC }}
+                    </span>
+                    <span class="tag">
+                      <span class="material-icons">schedule</span>
+                      Notice: {{ selectedCandidate.noticePeriod }}
+                    </span>
+                  </div>
+                </div>
+                <div class="current-status">
+                  <span class="badge" [ngClass]="getStatusBadgeClass(selectedCandidate.status || 'Applied')">
+                    {{ selectedCandidate.status || 'Applied' }}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Progress Bar -->
+              <div class="progress-section">
+                <div class="progress-label">
+                  <span>Hiring Progress</span>
+                  <span class="progress-pct">{{ getProgressPercent() }}%</span>
+                </div>
+                <div class="progress-bar">
+                  <div
+                    class="progress-fill"
+                    [style.width.%]="getProgressPercent()"
+                    [class.rejected]="selectedCandidate.status === 'Rejected'"
+                  ></div>
+                </div>
+              </div>
+
+              @if (selectedCandidate.skills) {
+                <div class="skills-section">
+                  <span class="skills-label">Skills:</span>
+                  @for (skill of selectedCandidate.skills.slice(0, 5); track skill) {
+                    <span class="skill-tag">{{ skill }}</span>
+                  }
+                  @if (selectedCandidate.skills.length > 5) {
+                    <span class="skill-more">+{{ selectedCandidate.skills.length - 5 }} more</span>
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Status Timeline -->
+            <div class="card timeline-card">
+              <div class="timeline-header">
+                <span class="material-icons">timeline</span>
+                <h3>Journey Timeline</h3>
+              </div>
+
+              @if (selectedCandidate.status === 'Rejected') {
+                <div class="rejection-banner">
+                  <span class="material-icons">info</span>
+                  This candidate was not selected for the position.
+                </div>
+              }
+
+              <div class="timeline">
+                @for (step of hiringSteps; track step; let i = $index; let last = $last) {
+                  <div class="timeline-item" [class]="getStepStatus(step)">
+                    <div class="step-left">
+                      <div class="step-circle">
+                        <span class="material-icons">{{ getStepIcon(step, getStepStatus(step)) }}</span>
+                      </div>
+                      @if (!last) {
+                        <div class="step-line" [class]="getStepStatus(step)"></div>
+                      }
+                    </div>
+                    <div class="step-content">
+                      <div class="step-name">{{ step }}</div>
+                      <div class="step-desc">{{ getStepDescription(step) }}</div>
+                      @if (getStepStatus(step) === 'current') {
+                        <div class="step-current-badge">
+                          <span class="pulse-dot"></span>
+                          Currently here
+                        </div>
+                      }
+                      @if (getStepStatus(step) === 'completed') {
+                        <div class="step-done-badge">
+                          <span class="material-icons">check</span>
+                          Completed
+                        </div>
+                      }
+                      @if (getStepStatus(step) === 'rejected') {
+                        <div class="step-rejected-badge">
+                          <span class="material-icons">close</span>
+                          Stopped here
+                        </div>
+                      }
+                    </div>
+                    <div class="step-num">{{ i + 1 }}</div>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</div>

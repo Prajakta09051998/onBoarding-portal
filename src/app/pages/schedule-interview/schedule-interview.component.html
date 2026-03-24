@@ -1,0 +1,204 @@
+<div class="page-wrapper">
+  <div class="container">
+    <div class="page-header">
+      <h1>
+        <span class="material-icons page-icon">event</span>
+        Schedule Interview
+      </h1>
+      <p>Schedule an interview for a registered candidate</p>
+    </div>
+
+    @if (submitSuccess) {
+      <div class="alert alert-success">
+        <span class="material-icons">check_circle</span>
+        Interview scheduled successfully!
+      </div>
+    }
+
+    @if (submitError) {
+      <div class="alert alert-error">
+        <span class="material-icons">error</span>
+        {{ submitError }}
+      </div>
+    }
+
+    <form [formGroup]="scheduleForm" (ngSubmit)="onSubmit()" novalidate>
+      <div class="card form-section">
+        <!-- Candidate Selection -->
+        <div class="section-header">
+          <span class="section-num">1</span>
+          <h2>Candidate Details</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Candidate Name <span class="required">*</span></label>
+            <select class="form-control" formControlName="candidateId" (change)="onCandidateChange($event)">
+              <option value="">-- Select Candidate --</option>
+              @for (c of candidates; track c.id) {
+                <option [value]="c.id">{{ c.fullName }} - {{ c.appliedPosition }}</option>
+              }
+            </select>
+            @if (isInvalid('candidateId')) {
+              <span class="form-error">
+                <span class="material-icons">error_outline</span>
+                {{ getError('candidateId') }}
+              </span>
+            }
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Interview Round <span class="required">*</span></label>
+            <select class="form-control" formControlName="round">
+              <option value="">-- Select Round --</option>
+              @for (round of rounds; track round) {
+                <option [value]="round">{{ round }}</option>
+              }
+            </select>
+            @if (isInvalid('round')) {
+              <span class="form-error">
+                <span class="material-icons">error_outline</span>
+                {{ getError('round') }}
+              </span>
+            }
+          </div>
+        </div>
+
+        <!-- Date and Time -->
+        <div class="section-divider">
+          <span class="section-num">2</span>
+          <h2>Date & Time</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Interview Date <span class="required">*</span></label>
+            <input
+              type="date"
+              class="form-control"
+              formControlName="interviewDate"
+              [min]="getMinDate()"
+            />
+            @if (isInvalid('interviewDate')) {
+              <span class="form-error">
+                <span class="material-icons">error_outline</span>
+                {{ getError('interviewDate') }}
+              </span>
+            }
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Interview Time <span class="required">*</span></label>
+            <input
+              type="time"
+              class="form-control"
+              formControlName="interviewTime"
+            />
+            @if (isInvalid('interviewTime')) {
+              <span class="form-error">
+                <span class="material-icons">error_outline</span>
+                {{ getError('interviewTime') }}
+              </span>
+            }
+          </div>
+        </div>
+
+        <!-- Mode -->
+        <div class="section-divider">
+          <span class="section-num">3</span>
+          <h2>Interview Mode</h2>
+        </div>
+
+        <div class="mode-selector">
+          @for (mode of modes; track mode) {
+            <label class="mode-option" [class.active]="scheduleForm.get('mode')?.value === mode">
+              <input type="radio" formControlName="mode" [value]="mode" />
+              <span class="material-icons">{{ mode === 'Online' ? 'videocam' : 'location_on' }}</span>
+              <span>{{ mode }}</span>
+            </label>
+          }
+        </div>
+
+        <div class="grid-2" style="margin-top: 20px;">
+          @if (isOnline) {
+            <div class="form-group">
+              <label class="form-label">Meeting Link <span class="required">*</span></label>
+              <input
+                type="url"
+                class="form-control"
+                formControlName="meetingLink"
+                placeholder="https://meet.google.com/..."
+              />
+              @if (isInvalid('meetingLink')) {
+                <span class="form-error">
+                  <span class="material-icons">error_outline</span>
+                  {{ getError('meetingLink') }}
+                </span>
+              }
+            </div>
+          } @else {
+            <div class="form-group">
+              <label class="form-label">Location / Room <span class="required">*</span></label>
+              <input
+                type="text"
+                class="form-control"
+                formControlName="location"
+                placeholder="e.g. Conference Room B, 3rd Floor"
+              />
+              @if (isInvalid('location')) {
+                <span class="form-error">
+                  <span class="material-icons">error_outline</span>
+                  {{ getError('location') }}
+                </span>
+              }
+            </div>
+          }
+
+          <div class="form-group">
+            <label class="form-label">Interviewer Name <span class="required">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="interviewerName"
+              placeholder="Interviewer's full name"
+            />
+            @if (isInvalid('interviewerName')) {
+              <span class="form-error">
+                <span class="material-icons">error_outline</span>
+                {{ getError('interviewerName') }}
+              </span>
+            }
+          </div>
+        </div>
+
+        <!-- Remarks -->
+        <div class="form-group">
+          <label class="form-label">Remarks / Notes</label>
+          <textarea
+            class="form-control"
+            formControlName="remarks"
+            placeholder="Any special instructions or notes for the interviewer..."
+            rows="3"
+          ></textarea>
+        </div>
+
+        <!-- Actions -->
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" (click)="resetForm()">
+            <span class="material-icons">refresh</span>
+            Reset
+          </button>
+          <button type="submit" class="btn btn-primary btn-lg" [disabled]="isSubmitting">
+            @if (isSubmitting) {
+              <span class="spinner"></span>
+              Scheduling...
+            } @else {
+              <span class="material-icons">event_available</span>
+              Schedule Interview
+            }
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

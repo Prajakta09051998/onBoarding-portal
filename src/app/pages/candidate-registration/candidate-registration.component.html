@@ -1,0 +1,277 @@
+<div class="page-wrapper">
+  <div class="container">
+    <div class="page-header">
+      <h1>
+        <span class="material-icons page-icon">person_add</span>
+        Candidate Registration
+      </h1>
+      <p>Fill in the details below to apply for a position at our company</p>
+    </div>
+
+    @if (submitSuccess) {
+      <div class="alert alert-success">
+        <span class="material-icons">check_circle</span>
+        Application submitted successfully! We will contact you soon.
+      </div>
+    }
+
+    @if (submitError) {
+      <div class="alert alert-error">
+        <span class="material-icons">error</span>
+        {{ submitError }}
+      </div>
+    }
+
+    <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()" novalidate>
+      <!-- Personal Information -->
+      <div class="card form-section">
+        <div class="section-header">
+          <span class="section-num">1</span>
+          <h2>Personal Information</h2>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Full Name <span class="required">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="fullName"
+              placeholder="Enter your full name"
+              [class.ng-invalid]="isInvalid('fullName')"
+            />
+            @if (isInvalid('fullName')) {
+              <span class="form-error">
+                <span class="material-icons">error_outline</span>
+                {{ getError('fullName') }}
+              </span>
+            }
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Email Address <span class="required">*</span></label>
+            <input
+              type="email"
+              class="form-control"
+              formControlName="email"
+              placeholder="your.email@example.com"
+            />
+            @if (isInvalid('email')) {
+              <span class="form-error">
+                <span class="material-icons">error_outline</span>
+                {{ getError('email') }}
+              </span>
+            }
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Phone Number <span class="required">*</span></label>
+            <input
+              type="tel"
+              class="form-control"
+              formControlName="phone"
+              placeholder="10-digit mobile number"
+              maxlength="10"
+            />
+            @if (isInvalid('phone')) {
+              <span class="form-error">
+                <span class="material-icons">error_outline</span>
+                {{ getError('phone') }}
+              </span>
+            }
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Total Experience (Years) <span class="required">*</span></label>
+            <input
+              type="number"
+              class="form-control"
+              formControlName="experience"
+              placeholder="0"
+              min="0"
+              max="50"
+            />
+            @if (isInvalid('experience')) {
+              <span class="form-error">
+                <span class="material-icons">error_outline</span>
+                {{ getError('experience') }}
+              </span>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Skills -->
+      <div class="card form-section">
+        <div class="section-header">
+          <span class="section-num">2</span>
+          <h2>Technical Skills</h2>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Select Skills (Max 10) <span class="required">*</span></label>
+          <div class="skills-grid">
+            @for (skill of availableSkills; track skill) {
+              <button
+                type="button"
+                class="skill-chip"
+                [class.selected]="isSkillSelected(skill)"
+                (click)="toggleSkill(skill)"
+              >
+                @if (isSkillSelected(skill)) {
+                  <span class="material-icons">check</span>
+                }
+                {{ skill }}
+              </button>
+            }
+          </div>
+          @if (skillsArray.length === 0 && registrationForm.touched) {
+            <span class="form-error">
+              <span class="material-icons">error_outline</span>
+              Please select at least one skill
+            </span>
+          }
+          @if (skillsArray.length > 0) {
+            <div class="selected-skills-count">
+              <span class="material-icons">check_circle</span>
+              {{ skillsArray.length }} skill(s) selected
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Employment Details -->
+      <div class="card form-section">
+        <div class="section-header">
+          <span class="section-num">3</span>
+          <h2>Employment Details</h2>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Current Company <span class="required">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="currentCompany"
+              placeholder="Company name"
+            />
+            @if (isInvalid('currentCompany')) {
+              <span class="form-error">
+                <span class="material-icons">error_outline</span>
+                {{ getError('currentCompany') }}
+              </span>
+            }
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Applied Position <span class="required">*</span></label>
+            <select class="form-control" formControlName="appliedPosition">
+              <option value="">-- Select Position --</option>
+              @for (pos of positions; track pos) {
+                <option [value]="pos">{{ pos }}</option>
+              }
+            </select>
+            @if (isInvalid('appliedPosition')) {
+              <span class="form-error">
+                <span class="material-icons">error_outline</span>
+                {{ getError('appliedPosition') }}
+              </span>
+            }
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Current CTC <span class="required">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="currentCTC"
+              placeholder="e.g. 8 LPA"
+            />
+            @if (isInvalid('currentCTC')) {
+              <span class="form-error">
+                <span class="material-icons">error_outline</span>
+                {{ getError('currentCTC') }}
+              </span>
+            }
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Expected CTC <span class="required">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="expectedCTC"
+              placeholder="e.g. 12 LPA"
+            />
+            @if (isInvalid('expectedCTC')) {
+              <span class="form-error">
+                <span class="material-icons">error_outline</span>
+                {{ getError('expectedCTC') }}
+              </span>
+            }
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Notice Period <span class="required">*</span></label>
+            <select class="form-control" formControlName="noticePeriod">
+              <option value="">-- Select Notice Period --</option>
+              @for (period of noticePeriods; track period) {
+                <option [value]="period">{{ period }}</option>
+              }
+            </select>
+            @if (isInvalid('noticePeriod')) {
+              <span class="form-error">
+                <span class="material-icons">error_outline</span>
+                {{ getError('noticePeriod') }}
+              </span>
+            }
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Upload Resume</label>
+            <div class="file-upload-area" (click)="resumeInput.click()">
+              <input
+                #resumeInput
+                type="file"
+                accept=".pdf,.doc,.docx"
+                style="display: none"
+                (change)="onResumeChange($event)"
+              />
+              @if (resumeFileName) {
+                <div class="file-selected">
+                  <span class="material-icons">description</span>
+                  <span>{{ resumeFileName }}</span>
+                </div>
+              } @else {
+                <div class="file-placeholder">
+                  <span class="material-icons">cloud_upload</span>
+                  <span>Click to upload resume</span>
+                  <span class="file-hint">PDF, DOC, DOCX (Max 5MB)</span>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" (click)="resetForm()">
+          <span class="material-icons">refresh</span>
+          Reset Form
+        </button>
+        <button
+          type="submit"
+          class="btn btn-primary btn-lg"
+          [disabled]="isSubmitting"
+        >
+          @if (isSubmitting) {
+            <span class="spinner"></span>
+            Submitting...
+          } @else {
+            <span class="material-icons">send</span>
+            Submit Application
+          }
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

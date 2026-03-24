@@ -1,0 +1,29 @@
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-brand">
+      <div>
+        <span class="brand-name">HR Recruit</span>
+        <span class="brand-sub">Onboarding Portal</span>
+      </div>
+    </div>
+
+    <button class="mobile-toggle" (click)="toggleMobile()">
+      <span class="material-icons">{{ isMobileOpen ? 'close' : 'menu' }}</span>
+    </button>
+
+    <ul class="nav-links" [class.open]="isMobileOpen">
+      @for (item of navItems; track item.path) {
+        <li>
+          <a
+            [routerLink]="item.path"
+            routerLinkActive="active"
+            (click)="isMobileOpen = false"
+          >
+            <span class="material-icons nav-icon">{{ item.icon }}</span>
+            <span>{{ item.label }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</nav>

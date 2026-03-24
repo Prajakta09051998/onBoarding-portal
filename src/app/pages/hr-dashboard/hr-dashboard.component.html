@@ -1,0 +1,169 @@
+<div class="page-wrapper">
+  <div class="container">
+    <div class="dashboard-header">
+      <div>
+        <h1>
+          <span class="material-icons">dashboard</span>
+          HR Dashboard
+        </h1>
+        <p>Overview of all recruitment activities</p>
+      </div>
+      <a routerLink="/registration" class="btn btn-primary">
+        <span class="material-icons">person_add</span>
+        Add Candidate
+      </a>
+    </div>
+
+    @if (isLoading) {
+      <div class="loading-state">
+        <div class="spinner-lg"></div>
+        <p>Loading dashboard data...</p>
+      </div>
+    }
+
+    @if (errorMessage) {
+      <div class="alert alert-error">
+        <span class="material-icons">warning</span>
+        {{ errorMessage }}
+      </div>
+    }
+
+    @if (!isLoading) {
+      <!-- Stats Cards -->
+      <div class="stats-grid">
+        <div class="stat-card total">
+          <div class="stat-icon">
+            <span class="material-icons">people</span>
+          </div>
+          <div class="stat-content">
+            <span class="stat-number">{{ stats.total }}</span>
+            <span class="stat-label">Total Candidates</span>
+          </div>
+          <div class="stat-trend">
+            <span class="material-icons">trending_up</span>
+          </div>
+        </div>
+
+        <div class="stat-card scheduled">
+          <div class="stat-icon">
+            <span class="material-icons">event</span>
+          </div>
+          <div class="stat-content">
+            <span class="stat-number">{{ stats.scheduled }}</span>
+            <span class="stat-label">Scheduled Interviews</span>
+          </div>
+          <div class="stat-trend">
+            <span class="material-icons">schedule</span>
+          </div>
+        </div>
+
+        <div class="stat-card selected">
+          <div class="stat-icon">
+            <span class="material-icons">how_to_reg</span>
+          </div>
+          <div class="stat-content">
+            <span class="stat-number">{{ stats.selected }}</span>
+            <span class="stat-label">Selected Candidates</span>
+          </div>
+          <div class="stat-trend">
+            <span class="material-icons">check_circle</span>
+          </div>
+        </div>
+
+        <div class="stat-card rejected">
+          <div class="stat-icon">
+            <span class="material-icons">person_off</span>
+          </div>
+          <div class="stat-content">
+            <span class="stat-number">{{ stats.rejected }}</span>
+            <span class="stat-label">Rejected Candidates</span>
+          </div>
+          <div class="stat-trend">
+            <span class="material-icons">cancel</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Candidates Table -->
+      <div class="card table-card">
+        <div class="table-header">
+          <h2>All Candidates</h2>
+          <span class="candidate-count">{{ candidates.length }} records</span>
+        </div>
+
+        @if (candidates.length === 0) {
+          <div class="empty-state">
+            <span class="material-icons">inbox</span>
+            <p>No candidates found. Add your first candidate!</p>
+            <a routerLink="/registration" class="btn btn-primary">
+              <span class="material-icons">person_add</span>
+              Add Candidate
+            </a>
+          </div>
+        } @else {
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Candidate Name</th>
+                  <th>Position</th>
+                  <th>Experience</th>
+                  <th>Interview Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (candidate of candidates; track candidate.id; let i = $index) {
+                  <tr>
+                    <td>{{ i + 1 }}</td>
+                    <td>
+                      <div class="candidate-cell">
+                        <div class="avatar">{{ candidate.fullName.charAt(0) }}</div>
+                        <div>
+                          <div class="candidate-name">{{ candidate.fullName }}</div>
+                          <div class="candidate-email">{{ candidate.email }}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>{{ candidate.appliedPosition }}</td>
+                    <td>{{ candidate.experience }} yr(s)</td>
+                    <td>
+                      @if (getInterviewForCandidate(candidate.id!); as interview) {
+                        <div class="interview-date">
+                          <span class="material-icons">event</span>
+                          {{ interview.interviewDate }}
+                        </div>
+                      } @else {
+                        <span class="no-date">Not scheduled</span>
+                      }
+                    </td>
+                    <td>
+                      <span class="badge" [ngClass]="getStatusClass(candidate.status || 'Applied')">
+                        {{ candidate.status || 'Applied' }}
+                      </span>
+                    </td>
+                    <td>
+                      <div class="action-btns">
+                        <a [routerLink]="'/hiring-status'" class="action-btn view" title="View Status">
+                          <span class="material-icons">visibility</span>
+                        </a>
+                        <a [routerLink]="'/schedule-interview'" class="action-btn schedule" title="Schedule Interview">
+                          <span class="material-icons">event</span>
+                        </a>
+                        <a [routerLink]="'/feedback'" class="action-btn feedback" title="Add Feedback">
+                          <span class="material-icons">rate_review</span>
+                        </a>
+                      </div>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>
